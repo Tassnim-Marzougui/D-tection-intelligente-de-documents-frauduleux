@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "phash_threshold": 2,
+  "total_images": 5465,
+  "groups": 4893,
+  "splits": {
+    "train": {
+      "total": 3825,
+      "classes": {
+        "phishing": 308,
+        "legitimate": 3517
+      }
+    },
+    "val": {
+      "total": 820,
+      "classes": {
+        "legitimate": 754,
+        "phishing": 66
+      }
+    },
+    "test": {
+      "total": 820,
+      "classes": {
+        "legitimate": 754,
+        "phishing": 66
+      }
+    }
+  }
+}
