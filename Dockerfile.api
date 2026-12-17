@@ -1,0 +1,19 @@
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/app/src
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+
+COPY src/docguard_ai ./src/docguard_ai
+# seul le champion est embarqué (ONNX + config)
+COPY export/onnx/scam-a/a2_neg3_r50 ./models/champion
+
+ENV MODEL_DIR=/app/models/champion
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+CMD ["uvicorn", "docguard_ai.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

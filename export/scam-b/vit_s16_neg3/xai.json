@@ -1,0 +1,13 @@
+{
+  "threshold": 0.15921740233898163,
+  "localisation": {
+    "n_images": 607,
+    "mean_patches_per_image": 49.532125205930804,
+    "hit_center": 0.6210873146622735,
+    "chance_center": 0.1592005633608534,
+    "hit_overlap": 0.6935749588138386,
+    "chance_overlap": 0.22039622251205318,
+    "hit_center_detected_only": 0.658252427184466,
+    "hit_overlap_detected_only": 0.7262135922330097
+  }
+}

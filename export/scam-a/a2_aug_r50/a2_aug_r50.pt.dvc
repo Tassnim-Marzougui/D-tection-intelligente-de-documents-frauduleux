@@ -1,0 +1,5 @@
+outs:
+- md5: eb5c592ff5f22630ed05891b80a3bd57
+  size: 94359377
+  hash: md5
+  path: a2_aug_r50.pt

@@ -1,0 +1,41 @@
+{
+  "threshold": 0.583372160792351,
+  "cam_layer4": {
+    "n_pairs": 300,
+    "paired_patch_auc": 0.9970000000000001,
+    "pct_pairs_forged_scored_higher": 1.0,
+    "pointing_hit_forged": 0.7266666666666667,
+    "pointing_hit_authentic_control": 0.05333333333333334,
+    "pointing_hit_chance": 0.09735637223639455,
+    "pointing_hit_forged_detected_only": 0.7447552447552448,
+    "energy_in_mask_forged": 0.47085815869301634,
+    "energy_in_mask_authentic_control": 0.04875465904111946,
+    "enrichment_median_forged": 5.608256529880593,
+    "enrichment_median_authentic_control": 0.0,
+    "iou50_forged": 0.2847646500599806
+  },
+  "cam_layer3": {
+    "n_pairs": 300,
+    "paired_patch_auc": 0.9970000000000001,
+    "pct_pairs_forged_scored_higher": 1.0,
+    "pointing_hit_forged": 0.76,
+    "pointing_hit_authentic_control": 0.05333333333333334,
+    "pointing_hit_chance": 0.09735637223639455,
+    "pointing_hit_forged_detected_only": 0.7902097902097902,
+    "energy_in_mask_forged": 0.559861279895372,
+    "energy_in_mask_authentic_control": 0.08847051729756714,
+    "enrichment_median_forged": 6.235501033057199,
+    "enrichment_median_authentic_control": 0.7976642063420358,
+    "iou50_forged": 0.20467807232533605
+  },
+  "localisation": {
+    "n_images": 607,
+    "mean_patches_per_image": 49.532125205930804,
+    "hit_center": 0.828665568369028,
+    "chance_center": 0.1592005633608534,
+    "hit_overlap": 0.9505766062602965,
+    "chance_overlap": 0.22039622251205318,
+    "hit_center_detected_only": 0.8679245283018868,
+    "hit_overlap_detected_only": 0.9867924528301887
+  }
+}

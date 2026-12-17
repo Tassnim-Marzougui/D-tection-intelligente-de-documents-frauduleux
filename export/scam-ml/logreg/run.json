@@ -1,0 +1,29 @@
+{
+  "experiment": "scam-ml",
+  "run_name": "logreg",
+  "params": {
+    "model": "logreg",
+    "n_features": "217",
+    "cv": "StratifiedGroupKFold(5)",
+    "seed": "42",
+    "feature_set": "noise+lap+hist+lbp+hog+edges",
+    "verbose": "False"
+  },
+  "metrics": {
+    "cv_accuracy_mean": 0.5101704317778559,
+    "cv_f1_mean": 0.5045203889217824,
+    "cv_roc_auc_mean": 0.5117075857928217,
+    "cv_accuracy_std": 0.003608139217874594,
+    "cv_f1_std": 0.013974215912433837,
+    "cv_roc_auc_std": 0.0019252826702459839,
+    "test_accuracy": 0.5123558484349259,
+    "test_precision": 0.5130890052356021,
+    "test_recall": 0.4843492586490939,
+    "test_f1": 0.49830508474576274,
+    "test_roc_auc": 0.514049434250059
+  },
+  "tags": {
+    "approach": "ml",
+    "dataset": "AIForge-Doc-v2.0"
+  }
+}

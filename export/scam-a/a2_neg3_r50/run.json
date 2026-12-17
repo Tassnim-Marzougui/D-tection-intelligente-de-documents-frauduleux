@@ -1,0 +1,53 @@
+{
+  "experiment": "scam-a",
+  "run_name": "a2_neg3_r50",
+  "params": {
+    "experiment": "scam-a",
+    "seed": "42",
+    "bs": "32",
+    "workers": "4",
+    "wd": "0.0001",
+    "patience": "4",
+    "name": "a2_neg3_r50",
+    "mode": "patch",
+    "patch": "224",
+    "stride": "224",
+    "epochs": "8",
+    "freeze_epochs": "2",
+    "lr_head": "0.001",
+    "lr_backbone": "0.0001",
+    "n_neg": "3",
+    "aug": "False",
+    "arch": "resnet50",
+    "weights": "IMAGENET1K_V2",
+    "device": "cuda",
+    "torch": "2.11.0+cu130",
+    "dataset": "AIForge-Doc-v2.0",
+    "n_train_items": "8364",
+    "n_val_items": "1472",
+    "n_params": "23510081"
+  },
+  "metrics": {
+    "test_auc": 0.971606653838116,
+    "test_accuracy": 0.9052718286655683,
+    "test_f1": 0.902127659574468,
+    "test_precision": 0.9330985915492958,
+    "test_recall": 0.8731466227347611,
+    "test_tn": 569.0,
+    "test_fp": 38.0,
+    "test_fn": 77.0,
+    "test_tp": 530.0,
+    "test_auc_max": 0.971606653838116,
+    "test_auc_top3": 0.9512198431804673,
+    "val_image_auc_max": 0.9652240370982988,
+    "val_image_auc_top3": 0.9414173263232514,
+    "best_epoch": 6.0,
+    "best_val_auc_input_level": 0.9953897881222432,
+    "threshold": 0.583372160792351,
+    "train_seconds": 1350.576534986496
+  },
+  "tags": {
+    "approach": "patch",
+    "framework": "pytorch"
+  }
+}

@@ -1,0 +1,5 @@
+outs:
+- md5: 0d61c4a7ae81edc7fbd1821cf0a30295
+  size: 94361985
+  hash: md5
+  path: a2_neg3_aug_wd_r50.pt

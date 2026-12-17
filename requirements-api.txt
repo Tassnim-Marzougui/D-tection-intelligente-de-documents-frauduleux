@@ -1,0 +1,9 @@
+numpy
+pandas
+opencv-python-headless
+onnxruntime
+fastapi
+uvicorn
+python-multipart
+pymongo
+prometheus-client

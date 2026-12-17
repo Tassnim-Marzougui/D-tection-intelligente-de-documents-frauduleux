@@ -1,0 +1,32 @@
+name: CT
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: "URL de l'API (accessible depuis internet)"
+        required: true
+  # schedule:                # à activer quand l'API est hébergée
+  #   - cron: "0 3 * * 1"    # chaque lundi à 3h (secret API_URL requis)
+
+jobs:
+  drift-and-retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev,api]" scipy
+      - name: Drift check
+        id: drift
+        run: python scripts/drift_report.py --api "${{ inputs.api_url || secrets.API_URL }}"
+      - name: Retrain if drift
+        if: steps.drift.outputs.drift_detected == 'true'
+        run: echo "Drift détecté : lancer le réentraînement ici"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drift-report
+          path: reports/

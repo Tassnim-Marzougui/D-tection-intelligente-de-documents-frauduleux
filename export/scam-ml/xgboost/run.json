@@ -1,0 +1,39 @@
+{
+  "experiment": "scam-ml",
+  "run_name": "xgboost",
+  "params": {
+    "model": "xgboost",
+    "n_features": "217",
+    "cv": "StratifiedGroupKFold(5)",
+    "seed": "42",
+    "feature_set": "noise+lap+hist+lbp+hog+edges",
+    "objective": "binary:logistic",
+    "colsample_bytree": "0.8",
+    "enable_categorical": "True",
+    "eval_metric": "logloss",
+    "learning_rate": "0.05",
+    "max_depth": "4",
+    "missing": "nan",
+    "n_estimators": "400",
+    "n_jobs": "4",
+    "random_state": "42",
+    "subsample": "0.8"
+  },
+  "metrics": {
+    "cv_accuracy_mean": 0.5075240563878513,
+    "cv_f1_mean": 0.5015853406434856,
+    "cv_roc_auc_mean": 0.5101856982380337,
+    "cv_accuracy_std": 0.0037066296469620706,
+    "cv_f1_std": 0.00800601769440092,
+    "cv_roc_auc_std": 0.0062202124063283435,
+    "test_accuracy": 0.5024711696869851,
+    "test_precision": 0.5023547880690737,
+    "test_recall": 0.5271828665568369,
+    "test_f1": 0.5144694533762058,
+    "test_roc_auc": 0.5102076542479421
+  },
+  "tags": {
+    "approach": "ml",
+    "dataset": "AIForge-Doc-v2.0"
+  }
+}

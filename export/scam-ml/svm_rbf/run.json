@@ -1,0 +1,29 @@
+{
+  "experiment": "scam-ml",
+  "run_name": "svm_rbf",
+  "params": {
+    "model": "svm_rbf",
+    "n_features": "217",
+    "cv": "StratifiedGroupKFold(5)",
+    "seed": "42",
+    "feature_set": "noise+lap+hist+lbp+hog+edges",
+    "verbose": "False"
+  },
+  "metrics": {
+    "cv_accuracy_mean": 0.49675070650591885,
+    "cv_f1_mean": 0.44121111458310003,
+    "cv_roc_auc_mean": 0.49392722070900613,
+    "cv_accuracy_std": 0.0019387495045141768,
+    "cv_f1_std": 0.02855159437291434,
+    "cv_roc_auc_std": 0.0012320883440135517,
+    "test_accuracy": 0.4950576606260296,
+    "test_precision": 0.4942528735632184,
+    "test_recall": 0.42504118616144976,
+    "test_f1": 0.45704162976085033,
+    "test_roc_auc": 0.4926706274138347
+  },
+  "tags": {
+    "approach": "ml",
+    "dataset": "AIForge-Doc-v2.0"
+  }
+}

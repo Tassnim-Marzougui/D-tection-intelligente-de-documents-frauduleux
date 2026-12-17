@@ -1,0 +1,24 @@
+{
+  "experiment": "scam-b",
+  "run_name": "vit_s16_neg3",
+  "params": {
+    "mode": "patch",
+    "model": "vit_small_patch16_224",
+    "n_neg": 3,
+    "aug": false,
+    "wd": 0.0001,
+    "seed": 42,
+    "lr_head": 0.001,
+    "lr_body": 5e-05
+  },
+  "metrics": {
+    "val_image_auc_max": 0.8202940394612477,
+    "test_auc": 0.8127895583920706,
+    "test_accuracy": 0.7084019769357496,
+    "test_f1": 0.7442196531791907,
+    "threshold": 0.15921740233898163,
+    "best_epoch": 7,
+    "train_seconds": 1793.8894803524017
+  },
+  "tags": {}
+}

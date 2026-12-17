@@ -1,0 +1,5 @@
+outs:
+- md5: 2088f02d4eaca5714b3ae703402c130c
+  size: 94361007
+  hash: md5
+  path: a1_whole384_r50.pt

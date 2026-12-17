@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.virtual_documents/
+tmp/
+cache/*.npy
+data/raw/
+node_modules/
+.env
+* text=auto eol=lf
+mlflow.db
+mlruns/
+data/aiforge_test/
+*.zip
+.venv_xgb/

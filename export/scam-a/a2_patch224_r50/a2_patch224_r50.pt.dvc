@@ -1,0 +1,5 @@
+outs:
+- md5: cc580c6966fcc5003b5dec0076c5ae84
+  size: 94361007
+  hash: md5
+  path: a2_patch224_r50.pt

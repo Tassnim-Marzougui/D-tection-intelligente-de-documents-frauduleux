@@ -1,0 +1,42 @@
+{
+  "experiment": "scam-ml",
+  "run_name": "random_forest",
+  "params": {
+    "model": "random_forest",
+    "n_features": "217",
+    "cv": "StratifiedGroupKFold(5)",
+    "seed": "42",
+    "feature_set": "noise+lap+hist+lbp+hog+edges",
+    "bootstrap": "True",
+    "ccp_alpha": "0.0",
+    "criterion": "gini",
+    "max_features": "sqrt",
+    "min_impurity_decrease": "0.0",
+    "min_samples_leaf": "1",
+    "min_samples_split": "2",
+    "min_weight_fraction_leaf": "0.0",
+    "n_estimators": "400",
+    "n_jobs": "-1",
+    "oob_score": "False",
+    "random_state": "42",
+    "verbose": "0",
+    "warm_start": "False"
+  },
+  "metrics": {
+    "cv_accuracy_mean": 0.5160730458469429,
+    "cv_f1_mean": 0.5326382519390604,
+    "cv_roc_auc_mean": 0.5246640507496473,
+    "cv_accuracy_std": 0.008074965108525739,
+    "cv_f1_std": 0.016462503380518308,
+    "cv_roc_auc_std": 0.007274577006484212,
+    "test_accuracy": 0.5189456342668863,
+    "test_precision": 0.5190082644628099,
+    "test_recall": 0.5172981878088962,
+    "test_f1": 0.5181518151815182,
+    "test_roc_auc": 0.5289076642900374
+  },
+  "tags": {
+    "approach": "ml",
+    "dataset": "AIForge-Doc-v2.0"
+  }
+}

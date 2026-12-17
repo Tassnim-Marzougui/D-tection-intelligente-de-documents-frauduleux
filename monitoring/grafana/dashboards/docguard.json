@@ -1,0 +1,37 @@
+{
+  "uid": "docguard", "title": "DocGuard AI", "schemaVersion": 39, "version": 2,
+  "refresh": "10s", "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "stat", "title": "Predictions (total depuis le demarrage)", "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "targets": [{"refId": "A", "expr": "sum(docguard_predictions_total)"}]},
+    {"id": 2, "type": "stat", "title": "Part classee falsifiee (5 min)", "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "fieldConfig": {"defaults": {"unit": "percentunit", "noValue": "Pas de trafic (5 min)"}},
+     "targets": [{"refId": "A", "expr": "sum(increase(docguard_predictions_total{verdict=\"forged\"}[5m])) / sum(increase(docguard_predictions_total[5m]))"}]},
+    {"id": 3, "type": "stat", "title": "Score moyen (5 min)", "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "fieldConfig": {"defaults": {"noValue": "Pas de trafic (5 min)", "decimals": 3}},
+     "targets": [{"refId": "A", "expr": "sum(increase(docguard_score_sum[5m])) / sum(increase(docguard_score_count[5m]))"}]},
+    {"id": 4, "type": "stat", "title": "Latence p95 (15 min)", "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "fieldConfig": {"defaults": {"unit": "s", "noValue": "Pas de trafic"}},
+     "targets": [{"refId": "A", "expr": "histogram_quantile(0.95, sum(rate(docguard_predict_seconds_bucket[15m])) by (le))"}]},
+    {"id": 5, "type": "timeseries", "title": "Predictions par minute", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "targets": [{"refId": "A", "legendFormat": "{{verdict}}", "expr": "sum by (verdict) (rate(docguard_predictions_total[2m])) * 60"}]},
+    {"id": 6, "type": "timeseries", "title": "Latence p50 / p95", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+     "datasource": {"type": "prometheus", "uid": "prometheus"}, "fieldConfig": {"defaults": {"unit": "s"}},
+     "targets": [
+       {"refId": "A", "legendFormat": "p50", "expr": "histogram_quantile(0.5, sum(rate(docguard_predict_seconds_bucket[5m])) by (le))"},
+       {"refId": "B", "legendFormat": "p95", "expr": "histogram_quantile(0.95, sum(rate(docguard_predict_seconds_bucket[5m])) by (le))"}]},
+    {"id": 7, "type": "timeseries", "title": "Distribution des scores : p50 / p90 (indicateur de derive)",
+     "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12}, "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "targets": [
+       {"refId": "A", "legendFormat": "p50", "expr": "histogram_quantile(0.5, sum(rate(docguard_score_bucket[5m])) by (le))"},
+       {"refId": "B", "legendFormat": "p90", "expr": "histogram_quantile(0.9, sum(rate(docguard_score_bucket[5m])) by (le))"}]},
+    {"id": 8, "type": "timeseries", "title": "Erreurs par type (5 min)", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "targets": [{"refId": "A", "legendFormat": "{{kind}}", "expr": "sum by (kind) (increase(docguard_errors_total[5m]))"}]}
+  ]
+}

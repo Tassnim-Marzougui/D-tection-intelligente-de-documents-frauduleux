@@ -1,0 +1,23 @@
+data:
+  patch_size: 224
+  val_fraction: 0.15
+  seed: 42
+
+train_champion:        # run a2_neg3_r50 (entraîné sur Kaggle, GPU)
+  arch: resnet50
+  n_neg: 3
+  aug: false
+  epochs: 8
+  wd: 1.0e-4
+  lr_head: 1.0e-3
+  lr_backbone: 1.0e-4
+  freeze_epochs: 2
+  early_stopping_patience: 4
+
+export:
+  onnx_opset: 17
+  parity_tol: 5.0e-3
+
+serving:
+  aggregation: max
+  champion_alias: champion

@@ -1,0 +1,22 @@
+{
+  "n_images": 6132,
+  "missing_files": 0,
+  "unreadable": 0,
+  "size_mismatch": 0,
+  "non_rgb": 0,
+  "duplicate_forged_files": 0,
+  "forged_identical_to_authentic": 0,
+  "groups_total": 3035,
+  "groups_with_multiple_forgeries": 25,
+  "max_forgeries_per_group": 3,
+  "groups_across_official_splits (fuite)": 6,
+  "masks_bad_shape": 0,
+  "masks_not_binary": 0,
+  "masks_empty": 0,
+  "mask_ratio_median": 0.007561519302517717,
+  "class_balance": {
+    "forged": 3066,
+    "authentic": 3066
+  },
+  "passed": true
+}

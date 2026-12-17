@@ -1,0 +1,31 @@
+groups:
+  - name: docguard
+    rules:
+      - alert: ApiDown
+        expr: up{job="docguard-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "API DocGuard injoignable"}
+      - alert: HighErrorRate
+        expr: sum(increase(docguard_errors_total[5m])) > 10
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Plus de 10 erreurs en 5 minutes"}
+      - alert: SlowPredictions
+        expr: histogram_quantile(0.95, sum(rate(docguard_predict_seconds_bucket[5m])) by (le)) > 10
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Latence p95 superieure a 10 s"}
+      - alert: ForgedShareHigh
+        expr: sum(increase(docguard_predictions_total{verdict="forged"}[1h])) / sum(increase(docguard_predictions_total[1h])) > 0.8
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "Plus de 80 % de documents classes falsifies : derive possible"}
+      - alert: ForgedShareLow
+        expr: >
+          sum(increase(docguard_predictions_total{verdict="forged"}[1h]))
+          / sum(increase(docguard_predictions_total[1h])) < 0.15
+          and sum(increase(docguard_predictions_total[1h])) > 30
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "Part classee falsifiee anormalement basse : falsifications possiblement manquees"}

@@ -1,0 +1,6 @@
+[core]
+    remote = hf-bucket
+['remote "hf-bucket"']
+    url = s3://Docguard/dvc-store
+    endpointurl = TON_ENDPOINT
+    region = us-east-1

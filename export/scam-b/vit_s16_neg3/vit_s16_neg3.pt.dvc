@@ -1,0 +1,5 @@
+outs:
+- md5: 6de324a8df3b7b13326e0184b38fc7b1
+  size: 86724005
+  hash: md5
+  path: vit_s16_neg3.pt

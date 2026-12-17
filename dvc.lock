@@ -1,0 +1,53 @@
+schema: '2.0'
+stages:
+  export_onnx:
+    cmd: python scripts/export_onnx.py --only a1_whole384_r50 a2_aug_r50 
+      a2_neg3_aug_wd_r50 a2_neg3_r50 a2_patch224_r50 vit_s16_neg3 logreg 
+      random_forest svm_rbf
+    deps:
+    - path: export/scam-a/a1_whole384_r50/a1_whole384_r50.pt
+      hash: md5
+      md5: 2088f02d4eaca5714b3ae703402c130c
+      size: 94361007
+    - path: export/scam-a/a2_aug_r50/a2_aug_r50.pt
+      hash: md5
+      md5: eb5c592ff5f22630ed05891b80a3bd57
+      size: 94359377
+    - path: export/scam-a/a2_neg3_aug_wd_r50/a2_neg3_aug_wd_r50.pt
+      hash: md5
+      md5: 0d61c4a7ae81edc7fbd1821cf0a30295
+      size: 94361985
+    - path: export/scam-a/a2_neg3_r50/a2_neg3_r50.pt
+      hash: md5
+      md5: 77b2145bcb89a8f52fa8a370ab65c49d
+      size: 94359703
+    - path: export/scam-a/a2_patch224_r50/a2_patch224_r50.pt
+      hash: md5
+      md5: cc580c6966fcc5003b5dec0076c5ae84
+      size: 94361007
+    - path: export/scam-b/vit_s16_neg3/vit_s16_neg3.pt
+      hash: md5
+      md5: 6de324a8df3b7b13326e0184b38fc7b1
+      size: 86724005
+    - path: export/scam-ml/logreg/model.joblib
+      hash: md5
+      md5: 56e927093e78ca4bf903b7b44f95316e
+      size: 8257
+    - path: export/scam-ml/random_forest/model.joblib
+      hash: md5
+      md5: 500698be83f50ea7bb37c20f6751705f
+      size: 84230265
+    - path: export/scam-ml/svm_rbf/model.joblib
+      hash: md5
+      md5: 4a61a322460a97cfb3b41b710394c2b2
+      size: 8643277
+    - path: scripts/export_onnx.py
+      hash: md5
+      md5: 43b185c43cdc57278cc2e02f1b36a086
+      size: 7994
+    outs:
+    - path: export/onnx
+      hash: md5
+      md5: 48ea6a251fe76f78f1c100359c440b8e.dir
+      size: 604021951
+      nfiles: 19

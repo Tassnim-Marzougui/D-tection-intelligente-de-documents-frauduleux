@@ -1,0 +1,16 @@
+stages:
+  export_onnx:
+    cmd: python scripts/export_onnx.py --only a1_whole384_r50 a2_aug_r50 a2_neg3_aug_wd_r50 a2_neg3_r50 a2_patch224_r50 vit_s16_neg3 logreg random_forest svm_rbf
+    deps:
+      - scripts/export_onnx.py
+      - export/scam-a/a1_whole384_r50/a1_whole384_r50.pt
+      - export/scam-a/a2_aug_r50/a2_aug_r50.pt
+      - export/scam-a/a2_neg3_aug_wd_r50/a2_neg3_aug_wd_r50.pt
+      - export/scam-a/a2_neg3_r50/a2_neg3_r50.pt
+      - export/scam-a/a2_patch224_r50/a2_patch224_r50.pt
+      - export/scam-b/vit_s16_neg3/vit_s16_neg3.pt
+      - export/scam-ml/logreg/model.joblib
+      - export/scam-ml/random_forest/model.joblib
+      - export/scam-ml/svm_rbf/model.joblib
+    outs:
+      - export/onnx
